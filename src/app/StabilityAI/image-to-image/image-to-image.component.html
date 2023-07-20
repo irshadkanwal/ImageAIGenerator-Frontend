@@ -1,0 +1,292 @@
+<div class="row">
+  <div style="width: 500px" class="col-3 offset-1">
+    <div class="card">
+      <div class="card-header">Image to Image Specifications</div>
+      <div class="card-body">
+        <mat-label style="margin-left: 13px"
+          >Please select <b>Engine Id</b></mat-label
+        >
+        <mat-form-field style="width: 420px !important; margin-left: 13px">
+          <mat-select
+            [(value)]="selectedEngineId"
+            (selectionChange)="changeEngineId($event)"
+          >
+            <mat-option
+              *ngFor="let engineID of engineIDs"
+              [value]="engineID.value"
+            >
+              {{ engineID.name }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+        <hr />
+        <!-- <h5 class="card-title">Design Specifications</h5> -->
+        <form [formGroup]="ImageToImageSpecsForm" (ngSubmit)="submitForm()">
+          <mat-label>Please select <b>Uploaded image is of</b></mat-label>
+          <mat-form-field style="width: 420px !important">
+            <mat-select
+              formControlName="uploadedImageIsOfControl"
+              (selectionChange)="changeUploadedImageOf($event)"
+            >
+              <mat-option
+                *ngFor="let uploadedImageIsOf of uploadedImageIsOfList"
+                [value]="uploadedImageIsOf.name"
+              >
+                {{ uploadedImageIsOf.name }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+          <mat-label>Please select <b>Design theme</b></mat-label>
+          <mat-form-field
+            class="form-controls-margin"
+            style="width: 420px !important"
+          >
+            <mat-select
+              formControlName="designThemeControl"
+              style="width: 100% !important"
+              (selectionChange)="changeDesignTheme($event)"
+            >
+              <mat-option
+                *ngFor="let designTheme of designThemesList"
+                [value]="designTheme.name"
+              >
+                {{ designTheme.name }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+          <div class="form-group">
+            <div formArrayName="text_prompts">
+              <div
+                *ngFor="let prompt of textPrompts.controls; let i = index"
+                [formGroupName]="i"
+              >
+                <label class="form-controls-margin" for="text{{ i }}"
+                  >Text Prompt</label
+                >
+                <input
+                  type="text"
+                  id="text{{ i }}"
+                  placeholder="Text Prompt"
+                  formControlName="text"
+                  class="form-control"
+                />
+                <div
+                  *ngIf="
+                    ImageToImageSpecsForm.controls['text_prompts'].invalid &&
+                    ImageToImageSpecsForm.controls['text_prompts'].touched
+                  "
+                  style="color: red"
+                >
+                  Text prompt is required.
+                  <div
+                    *ngIf="
+                      ImageToImageSpecsForm.controls['text_prompts'].errors &&
+                      ImageToImageSpecsForm.controls['text_prompts'].errors[
+                        'required'
+                      ]
+                    "
+                  ></div>
+                </div>
+                <label
+                  class="form-controls-margin"
+                  for="weight{{ i }}"
+                  [hidden]="true"
+                  >Weight</label
+                >
+                <input
+                  type="number"
+                  id="weight{{ i }}"
+                  value="1"
+                  [hidden]="true"
+                  class="form-control"
+                  formControlName="weight"
+                />
+
+                <!-- <button
+                  style="margin-top: 10px"
+                  class="btn btn-primary"
+                  type="button"
+                  (click)="removeTextPrompt(i)"
+                >
+                  Remove
+                </button> -->
+              </div>
+            </div>
+            <!-- <button
+              type="button"
+              style="margin-top: 15px"
+              class="btn btn-primary"
+              (click)="addTextPrompt()"
+            >
+              Add Text Prompt
+            </button> -->
+          </div>
+          <div class="form-group form-controls-margin">
+            <label for="init_image">Initial Image File</label>
+            <input
+              type="file"
+              #initImageInput
+              (change)="onFileChanged($event)"
+              formControlName="init_image"
+              class="form-control"
+              id="init_image"
+              class="form-control"
+              aria-describedby="emailHelp"
+            />
+            <div
+              *ngIf="
+                ImageToImageSpecsForm.controls['init_image'].invalid &&
+                ImageToImageSpecsForm.controls['init_image'].touched
+              "
+              class="alert alert-danger"
+            >
+              <div
+                *ngIf="
+                  ImageToImageSpecsForm.controls['init_image'].errors &&
+                  ImageToImageSpecsForm.controls['init_image'].errors[
+                    'required'
+                  ]
+                "
+              >
+                Initial Image is required.
+              </div>
+            </div>
+          </div>
+          <div [hidden]="true" class="form-group form-controls-margin">
+            <label [hidden]="true" for="cfgScale">CFG Scale</label>
+            <input
+              type="number"
+              id="cfgScale"
+              value="7"
+              [hidden]="true"
+              class="form-control"
+              formControlName="cfg_scale"
+            />
+            <div
+              *ngIf="
+                ImageToImageSpecsForm.controls['cfg_scale'].invalid &&
+                ImageToImageSpecsForm.controls['cfg_scale'].touched
+              "
+              class="alert alert-danger"
+            >
+              <div
+                *ngIf="
+                  ImageToImageSpecsForm.controls['cfg_scale'].errors &&
+                  ImageToImageSpecsForm.controls['cfg_scale'].errors['required']
+                "
+              >
+                CFG Scale is required.
+              </div>
+            </div>
+          </div>
+          <div [hidden]="true" class="form-group form-controls-margin">
+            <label for="clipGuidancePreset">Clip Guidance Preset</label>
+            <input
+              type="text"
+              id="clipGuidancePreset"
+              value="FAST_BLUE"
+              class="form-control"
+              formControlName="clip_guidance_preset"
+            />
+            <div
+              *ngIf="
+                ImageToImageSpecsForm.controls['clip_guidance_preset']
+                  .invalid &&
+                ImageToImageSpecsForm.controls['clip_guidance_preset'].touched
+              "
+              class="alert alert-danger"
+            >
+              <div
+                *ngIf="
+                  ImageToImageSpecsForm.controls['clip_guidance_preset']
+                    .errors &&
+                  ImageToImageSpecsForm.controls['clip_guidance_preset'].errors[
+                    'required'
+                  ]
+                "
+              >
+                Clip Guidance Preset is required.
+              </div>
+            </div>
+          </div>
+          <div [hidden]="true" class="form-group form-controls-margin">
+            <label for="sampler">Sampler</label>
+            <input
+              type="text"
+              id="sampler"
+              required="required"
+              value="K_DPM_2_ANCESTRAL"
+              class="form-control"
+              formControlName="sampler"
+            />
+          </div>
+          <div [hidden]="true" class="form-group form-controls-margin">
+            <label for="samples">Samples</label>
+            <input
+              type="number"
+              id="samples"
+              value="3"
+              class="form-control"
+              formControlName="samples"
+            />
+          </div>
+          <div [hidden]="true" class="form-group form-controls-margin">
+            <label for="steps">Steps</label>
+            <input
+              type="number"
+              id="steps"
+              value="20"
+              class="form-control"
+              formControlName="steps"
+            />
+          </div>
+          <label class="form-controls-margin">Original Image</label>
+          <div class="col-12">
+            <img
+              id="blah"
+              (load)="onImageLoad($event)"
+              height="100%"
+              width="100%"
+              [src]="selectedImage1 || defaultImage"
+              alt=""
+              class="img-responsive"
+            />
+          </div>
+          <button
+            style="margin-top: 15px"
+            type="submit"
+            style="margin-top: 15px; width: inherit"
+            class="btn btn-primary"
+          >
+            Generate Image
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div style="width: 600px" class="col-7">
+    <div class="card">
+      <div class="card-header">Results</div>
+      <div class="card-body">
+        <div class="row">
+          <div class="col-6">
+            <img
+              [src]="generatedImage || 'http://placehold.it/180'"
+              alt=""
+              class="img-responsive"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+    <h4>Prompt is: {{ concatenatedPrompt }}</h4>
+  </div>
+</div>
+<ngx-spinner
+  bdColor="rgba(0, 0, 0, 0.8)"
+  size="large"
+  color="#fff"
+  type="square-jelly-box"
+  [fullScreen]="true"
+  ><p style="color: white">Loading...</p></ngx-spinner
+>

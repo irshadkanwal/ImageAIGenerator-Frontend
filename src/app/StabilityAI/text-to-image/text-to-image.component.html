@@ -1,0 +1,264 @@
+<div class="row">
+  <div style="width: 500px" class="col-3 offset-1">
+    <div class="card">
+      <div class="card-header uppercaseText" style="margin-top: 0px !important;">Generate Your Own Decor</div>
+      <div class="card-body">
+        <!-- Stability Engine ID -->
+        <div style="display: none;">
+        <mat-label style="margin-left: 13px">Please select engine Id</mat-label>
+        <mat-form-field style="width: 420px !important; margin-left: 13px">
+          <mat-select
+            [(value)]="selectedEngineId"
+            (selectionChange)="changeEngineId($event)"
+          >
+            <mat-option
+              *ngFor="let engineID of engineIDs"
+              [value]="engineID.value"
+            >
+              {{ engineID.name }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+        <hr />
+      </div>
+
+      
+
+        <!-- <h5 class="card-title">Design Specifications</h5> -->
+        <form [formGroup]="TextToImageSpecsForm" (ngSubmit)="submitForm()">
+          <label class="uppercaseText">Room Type</label>
+            <select id="ddlRoomType" class="form-select" title="Select Room Type" formControlName="uploadedImageIsOfControl"
+              (change)="changeUploadedImageOf($event)">
+              <option
+                *ngFor="let uploadedImageIsOf of uploadedImageIsOfList"
+                [value]="uploadedImageIsOf.name">
+                {{ uploadedImageIsOf.name }}
+              </option>
+            </select>
+
+          
+          <label class="uppercaseText">Interior Style</label>
+            <select Id="ddlTheme" class="form-select" title="Select Room Type" formControlName="designThemeControl"
+              (change)="changeDesignTheme($event)">
+                <option
+                  *ngFor="let designTheme of designThemesList"
+                  [value]="designTheme.name">
+                  {{ designTheme.name }}
+                </option>
+            </select>
+
+
+          <div class="form-group">
+            <div formArrayName="text_prompts">
+              <div
+                *ngFor="let prompt of textPrompts.controls; let i = index"
+                [formGroupName]="i"
+              >
+                <label class="form-controls-margin uppercaseText" for="text{{ i }}"
+                  >Text Prompt</label
+                >
+                <textarea
+                  id="text{{ i }}"
+                  formControlName="text"
+                  class="form-control"
+                  rows="5"
+                  placeholder="Text Prompt"
+                ></textarea>
+                <div
+                  *ngIf="
+                    TextToImageSpecsForm.controls['text_prompts'].invalid &&
+                    TextToImageSpecsForm.controls['text_prompts'].touched
+                  "
+                  style="color: red"
+                >
+                  Text prompt is required.
+                  <div
+                    *ngIf="
+                      TextToImageSpecsForm.controls['text_prompts'].errors &&
+                      TextToImageSpecsForm.controls['text_prompts'].errors[
+                        'required'
+                      ]
+                    "
+                  ></div>
+                </div>
+                <label style="margin-top: 15px" class="form-controls-margin uppercaseText"
+                  for="weight{{ i }}"
+                  >Prompt Weight</label>
+                <input [hidden]="true"
+                  type="number" id="weight{{ i }}"
+                  value="1" style="height: 55px; margin-bottom: 15px"
+                  class="form-control"
+                  formControlName="weight" />
+              </div>
+            </div>
+
+          </div>
+          <accordion [isAnimated]="true">
+            <accordion-group heading="" style="padding: 0;" #group1 [isOpen]='false' title="Set Advanced Parameters" >
+              <span accordion-heading>
+                <span class="badge badge-secondary float-right pull-left">
+                  <i class="fa" [ngClass]="{'bi bi-eye-slash-fill': group1.isOpen, 'bi bi-eye-fill': !group1.isOpen}" > Advance</i>
+                </span>
+              </span>
+            
+          <div class="row">
+            <div class="col-6">
+              <label class="form-controls-margin" style="width: 100%"
+                >Image Width</label>
+
+              <select id="imageWidth"
+                class="form-select" title="Manually set the Width"
+                formControlName="width"
+                (change)="changeImageWidth($event)" >
+                <option *ngFor="let imageResolution of imageResolutionsList">
+                  {{ imageResolution }}
+                </option>
+              </select>
+            </div>
+            <div class="col-6">
+              <label style="margin-top: 15px !important" style="width: 100%">Image Height</label>
+
+              <select id="ïmageHeight"
+                class="form-select" title="Manually set the height"
+                formControlName="height"
+                (change)="changeImageHieght($event)">
+                <option *ngFor="let imageResolution of imageResolutionsList">
+                  {{ imageResolution }}
+                </option>
+              </select>
+            </div>
+          </div>
+
+          <div
+            [hidden]="!environmentName"
+            class="form-group form-controls-margin" style="margin-top: 15px;"
+          >
+            <label for="cfgScale">CFG Scale</label>
+            <input
+              style="height: 55px"
+              type="number"
+              id="cfgScale"
+              value="7"
+              class="form-control"
+              formControlName="cfg_scale"
+            />
+          </div>
+          <div
+            style="margin-top: 15px"
+            [hidden]="!environmentName"
+            class="form-group form-controls-margin"
+          >
+            <label for="clipGuidancePreset">Clip Guidance Preset</label>
+            <input
+              type="text"
+              style="height: 55px"
+              id="clipGuidancePreset"
+              value="FAST_BLUE"
+              class="form-control"
+              formControlName="clip_guidance_preset"
+            />
+          </div>
+          <div
+            style="margin-top: 15px"
+            [hidden]="!environmentName"
+            class="form-group form-controls-margin"
+          >
+            <label for="sampler">Sampler</label>
+            <input
+              type="text"
+              style="height: 55px"
+              id="sampler"
+              value="K_DPM_2_ANCESTRAL"
+              class="form-control"
+              formControlName="sampler"
+            />
+          </div>
+          <div
+            style="margin-top: 15px"
+            [hidden]="!environmentName"
+            class="form-group form-controls-margin"
+          >
+            <label for="samples">Samples</label>
+            <input
+              style="height: 55px"
+              type="number"
+              id="samples"
+              value="3"
+              class="form-control"
+              formControlName="samples"
+            />
+          </div>
+          <div
+            style="margin-top: 15px"
+            [hidden]="!environmentName"
+            class="form-group form-controls-margin"
+          >
+            <label for="steps">Steps</label>
+            <input
+              style="height: 55px"
+              type="number"
+              id="steps"
+              value="50"
+              class="form-control"
+              formControlName="steps"
+            />
+          </div>
+        </accordion-group>
+      </accordion>
+          <button
+            type="submit"
+            style="
+              margin-top: 15px;
+              width: inherit;
+              height: 55px;
+              font-weight: bold;
+              background-color: #6b5a5b;
+            "
+            class="btn btn-primary"
+          >
+            Generate
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div style="width: 600px" class="col-7">
+    <div class="card">
+      <div class="card-header">Recent Results</div>
+      <div class="card-body">
+        <div class="row">
+          <div class="col-6">
+            <a
+              [hidden]="hiddenDownloadBtn"
+              [href]="generatedImage || 'http://placehold.it/180'"
+              download
+              ><img height="20px" width="20px" src="/assets/download.png" 
+              style="position: absolute;margin-left: 520px;margin-top: 489px;"/></a>
+            <img
+              [src]="generatedImage || 'http://placehold.it/180'"
+              alt=""
+              class="img-responsive"
+            />
+          </div>
+          <!-- <div class="col-6" *ngFor="let imageName of imageList">
+            <img
+              [src]="generatedImage || 'http://placehold.it/180'"
+              alt=""
+              class="img-responsive"
+            />
+          </div> -->
+        </div>
+      </div>
+    </div>
+    <h4>Prompt: {{ concatenatedPrompt }}</h4>
+    <h4 style="color: red">{{ responseError }}</h4>
+  </div>
+</div>
+<ngx-spinner
+  bdColor="rgba(0, 0, 0, 0.8)"
+  size="large"
+  color="#fff"
+  type="square-jelly-box"
+  [fullScreen]="true"
+  ><p style="color: white">Loading...</p></ngx-spinner
+>

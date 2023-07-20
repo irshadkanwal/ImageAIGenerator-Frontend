@@ -1,0 +1,154 @@
+<div class="row">
+  <div class="col-3 offset-1">
+    <div class="card">
+      <div class="card-header">Generate Image Specifications</div>
+      <div class="card-body">
+        <mat-label>Please select <b>Platform</b></mat-label>
+        <mat-form-field style="width: 420px !important">
+          <mat-select
+            [(value)]="selected"
+            placeholder="Platform"
+            (selectionChange)="changePlatform($event)"
+          >
+            <mat-option
+              *ngFor="let plateform of plateforms"
+              [value]="plateform.name"
+            >
+              {{ plateform.name }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+        <HR />
+
+        <!-- <h5 class="card-title">Design Specifications</h5> -->
+        <form [formGroup]="ImageSpecsForm" (ngSubmit)="generateImage()">
+          <mat-label>Please select <b>Uploaded image is of</b></mat-label>
+          <mat-form-field style="width: 420px !important">
+            <mat-select
+              [(value)]="selectedImageIsOf"
+              (selectionChange)="changeUploadedImageOf($event)"
+            >
+              <mat-option
+                *ngFor="let uploadedImageIsOf of uploadedImageIsOfList"
+                [value]="uploadedImageIsOf.name"
+              >
+                {{ uploadedImageIsOf.name }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+          <mat-label>Please select <b>Design theme</b></mat-label>
+          <mat-form-field
+            class="form-controls-margin"
+            style="width: 420px !important"
+          >
+            <mat-select
+              [(value)]="selectedDesignTheme"
+              style="width: 100% !important"
+              (selectionChange)="changeDesignTheme($event)"
+            >
+              <mat-option
+                *ngFor="let designTheme of designThemesList"
+                [value]="designTheme.name"
+              >
+                {{ designTheme.name }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+          <div class="form-group">
+            <label for="textPrompt">Text Prompt</label>
+            <input
+              type="text"
+              formControlName="prompt"
+              class="form-control"
+              id="textPrompt"
+              aria-describedby="emailHelp"
+              placeholder="Text Prompt"
+            />
+            div *ngIf=" ImageSpecsForm.controls['prompt'].invalid &&
+            ImageSpecsForm.controls['prompt'].touched " style="color: red" >
+            Text prompt is required.
+            <div
+              *ngIf="
+                ImageSpecsForm.controls['prompt'].errors &&
+                ImageSpecsForm.controls['prompt'].errors['required']
+              "
+            >
+              Text prompt is required.
+            </div>
+          </div>
+
+          &nbsp;
+          <div class="form-group">
+            <label for="imageSize">Image Resolution</label>
+            <select class="form-control" formControlName="size" id="imageSize">
+              <option>256x256</option>
+              <option>512x512</option>
+              <option>1024x1024</option>
+            </select>
+            <div
+              *ngIf="f['size'].touched && f['size'].invalid"
+              class="alert alert-danger"
+            >
+              <div *ngIf="f['size'].errors && f['size'].errors['required']">
+                Image resolution is required.
+              </div>
+            </div>
+          </div>
+          &nbsp;
+          <div class="form-group">
+            <label for="numberOfImagesToGenerate"
+              >Number of Images to generate</label
+            >
+            <input
+              type="number"
+              class="form-control"
+              formControlName="n"
+              id="numberOfImagesToGenerate"
+              aria-describedby="emailHelp"
+              placeholder="Value of 'N'"
+            />
+            <div
+              *ngIf="f['n'].touched && f['n'].invalid"
+              class="alert alert-danger"
+            >
+              <div *ngIf="f['n'].errors && f['n'].errors['required']">
+                Value of 'N' is required.
+              </div>
+            </div>
+          </div>
+          <button
+            style="margin-top: 15px"
+            type="submit"
+            class="btn btn-primary"
+          >
+            Generate Image
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="col-7">
+    <div class="card">
+      <div class="card-header">Featured</div>
+      <div class="card-body">
+        <div class="row">
+          <div
+            class="col-6"
+            *ngFor="let generateImage of generateImageResponse"
+          >
+            <img src="{{ generateImage.url }}" alt="" class="img-responsive" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<ngx-spinner
+  bdColor="rgba(0, 0, 0, 0.8)"
+  size="large"
+  color="#fff"
+  type="square-jelly-box"
+  [fullScreen]="true"
+  ><p style="color: white">Loading...</p></ngx-spinner
+>
