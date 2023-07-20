@@ -5,7 +5,7 @@ html, body { height: 100%; }
 body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
 @import "~@angular/material/prebuilt-themes/indigo-pink.css";
 body{margin:0;font-family:Roboto, "Helvetica Neue", sans-serif;}
-form{width:420px;margin:5px auto 100px;display:block;float:none;}
+form{margin:5px auto 10px;display:block;float:none;}
 .mat-form-field{width:100%;}
 .misc-bottom-padding{margin:8px 0 20px;}
 .misc-bottom-padding mat-label{margin-right:15px;}

@@ -1,5 +1,12 @@
 <div class="row">
-  <div style="width: 500px" class="col-3 offset-1">
+  <div  class="col-md-12 col-sm-12 uppercaseText">
+    <div class="card">
+        <div class="card-body" style="text-align: center;">
+          AI Interior Design: Create your own decor for free
+        </div>      
+    </div>    
+  </div>
+  <div class="col-md-3 col-sm-12">
     <div class="card">
       <div class="card-header uppercaseText" style="margin-top: 0px !important;">Generate Your Own Decor</div>
       <div class="card-body">
@@ -82,8 +89,7 @@
                   ></div>
                 </div>
                 <label style="margin-top: 15px" class="form-controls-margin uppercaseText"
-                  for="weight{{ i }}"
-                  >Prompt Weight</label>
+                  for="weight{{ i }}" [hidden]="true">Prompt Weight</label>
                 <input [hidden]="true"
                   type="number" id="weight{{ i }}"
                   value="1" style="height: 55px; margin-bottom: 15px"
@@ -91,13 +97,13 @@
                   formControlName="weight" />
               </div>
             </div>
-
+<br>
           </div>
           <accordion [isAnimated]="true">
             <accordion-group heading="" style="padding: 0;" #group1 [isOpen]='false' title="Set Advanced Parameters" >
               <span accordion-heading>
                 <span class="badge badge-secondary float-right pull-left">
-                  <i class="fa" [ngClass]="{'bi bi-eye-slash-fill': group1.isOpen, 'bi bi-eye-fill': !group1.isOpen}" > Advance</i>
+                  <i class="fa" [ngClass]="{'bi bi-eye-slash-fill': group1.isOpen, 'bi bi-eye-fill': !group1.isOpen}" > Advanced</i>
                 </span>
               </span>
             
@@ -212,7 +218,7 @@
               width: inherit;
               height: 55px;
               font-weight: bold;
-              background-color: #6b5a5b;
+              background-color: #6b5a5b; color: white;
             "
             class="btn btn-primary"
           >
@@ -222,9 +228,9 @@
       </div>
     </div>
   </div>
-  <div style="width: 600px" class="col-7">
+  <div class="col-md-9 col-sm-12 tab-mt">
     <div class="card">
-      <div class="card-header">Recent Results</div>
+      <div class="card-header uppercaseText" style="margin-top: 0px !important;">Recent Results</div>
       <div class="card-body">
         <div class="row">
           <div class="col-6">
@@ -240,25 +246,15 @@
               class="img-responsive"
             />
           </div>
-          <!-- <div class="col-6" *ngFor="let imageName of imageList">
-            <img
-              [src]="generatedImage || 'http://placehold.it/180'"
-              alt=""
-              class="img-responsive"
-            />
-          </div> -->
+
         </div>
       </div>
     </div>
-    <h4>Prompt: {{ concatenatedPrompt }}</h4>
     <h4 style="color: red">{{ responseError }}</h4>
   </div>
 </div>
-<ngx-spinner
-  bdColor="rgba(0, 0, 0, 0.8)"
-  size="large"
-  color="#fff"
-  type="square-jelly-box"
-  [fullScreen]="true"
-  ><p style="color: white">Loading...</p></ngx-spinner
->
+<ngx-spinner bdColor = "rgba(0, 0, 0, 0.8)" 
+size = "medium" color = "#906868" type = "square-jelly-box" [fullScreen] = "true">
+  <p style="color: white" > Loading...!!! </p>
+</ngx-spinner>
+

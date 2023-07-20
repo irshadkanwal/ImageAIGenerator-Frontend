@@ -180,12 +180,15 @@ ngAfterViewInit() {
     if (this.TextToImageSpecsForm.valid) {
       this.spinner.show();
       const formData = this.TextToImageSpecsForm.value;
+      const originalPrompt = formData.text_prompts[0].text ;
       this.concatenatedPrompt = "Generate a "+formData.uploadedImageIsOfControl+" of " +formData.designThemeControl +" theme and "+ formData.text_prompts[0].text;
+      formData.text_prompts[0].text = this.concatenatedPrompt;
       this.service.TextToImage(formData,this.selectedEngineId).subscribe(res=>{
         this.generatedImage = "data:image/png;base64, " + res.artifacts[0].base64;
         this.hiddenDownloadBtn = this.generatedImage.length<1?true:false;
             this.spinner.hide();
             this.isSubmitted = true;
+            formData.text_prompts[0].text = originalPrompt;
       },
       error => {
         this.spinner.hide();
