@@ -5,6 +5,7 @@
 /integration/bazel/bazel-*
 *.log
 /node_modules/
+/.angular/
 
 # CircleCI temporary file for cache key computation.
 # See `save_month_to_file` in `.circleci/config.yml`.
@@ -42,6 +43,8 @@ yarn-error.log
 # rollup-test output
 /modules/rollup-test/dist/
 
+
+
 # User specific bazel settings
 .bazelrc.user
 
@@ -57,4 +60,4 @@ baseline.json
 # Husky
 .husky/_
 aio/content/examples/.DS_Store
-src/assets/.gitkeep
+package-lock.json
