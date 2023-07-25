@@ -5,6 +5,7 @@ import { DomSanitizer } from '@angular/platform-browser';
 import { LoaderService } from 'src/app/Services/loader.service';
 import { StabilityAiService } from 'src/app/Services/stability-ai.service';
 import { RootObject } from 'src/app/Models/RootObject';
+import { Artifact } from 'src/app/Models/Artifact';
 import { environment } from 'src/app/environments/environment.prod';
 import Swal from 'sweetalert2';
 
@@ -13,6 +14,7 @@ import Swal from 'sweetalert2';
   templateUrl: './text-to-image.component.html',
   styleUrls: ['./text-to-image.component.css']
 })
+
 export class TextToImageComponent implements OnInit, AfterViewInit  {
   TextToImageSpecsForm!: FormGroup;
   imageURL!: string;
@@ -29,6 +31,7 @@ export class TextToImageComponent implements OnInit, AfterViewInit  {
   selectedEngineId:string='stable-diffusion-xl-beta-v2-2-2';
   text_prompts: any[][]=[];
   imageList: string[] = [];
+  images: any[] = [];
   imageResolutionsList: number[] = [];
   engineIDs: any[] = [
     { value:  'esrgan-v1-x2plus',    name: 'Real-ESRGAN x2' },
@@ -101,8 +104,8 @@ constructor(private service: StabilityAiService,
       sampler: ['K_DPM_2_ANCESTRAL', Validators.required],
       samples: [1, Validators.required],
       steps: [50, Validators.required],
-      uploadedImageIsOfControl:['Living Room/Lounge', Validators.required],
-      designThemeControl:['Modern', Validators.required]
+      room_type:['Living Room/Lounge', Validators.required],
+      interior_style:['Modern', Validators.required]
     });
 }
 ngAfterViewInit() {
@@ -125,13 +128,13 @@ ngAfterViewInit() {
 
     changeDesignTheme(e: any) {
       this.TextToImageSpecsForm.patchValue({
-        "designThemeControl": e.target.value
+        "interior_style": e.target.value
       });
     }
 
     changeUploadedImageOf(e: any) {
       this.TextToImageSpecsForm.patchValue({
-        "uploadedImageIsOfControl": e.target.value
+        "room_type": e.target.value
       });
     }
 
@@ -169,41 +172,70 @@ ngAfterViewInit() {
   addTextPrompt() {
     this.textPrompts.push(this.createTextPrompt());
   }
+  getDownloadLink(base64Data: string): string {
+    return 'data:image/png;base64,' + base64Data;
+  }
 
   removeTextPrompt(index: number) {
     this.textPrompts.removeAt(index);
   }
 
   submitForm() {
-    debugger;
-    if(this.selectedEngineId){
-    if (this.TextToImageSpecsForm.valid) {
-      this.spinner.show();
-      const formData = this.TextToImageSpecsForm.value;
-      const originalPrompt = formData.text_prompts[0].text ;
-      this.concatenatedPrompt = "Generate a "+formData.uploadedImageIsOfControl+" of " +formData.designThemeControl +" theme and "+ formData.text_prompts[0].text;
-      formData.text_prompts[0].text = this.concatenatedPrompt;
-      this.service.TextToImage(formData,this.selectedEngineId).subscribe(res=>{
-        this.generatedImage = "data:image/png;base64, " + res.artifacts[0].base64;
-        this.hiddenDownloadBtn = this.generatedImage.length<1?true:false;
-            this.spinner.hide();
-            this.isSubmitted = true;
-            formData.text_prompts[0].text = originalPrompt;
+    this.responseError  = '';
+    if (!this.selectedEngineId) {
+      alert("Please select an engine id");
+      return;
+    }
+    
+  
+    if (!this.TextToImageSpecsForm.valid) {
+      return;
+    }
+  
+    this.spinner.show();
+  
+    const formData = this.TextToImageSpecsForm.value;
+    const originalPrompt = formData.text_prompts[0].text;
+  
+    const concatenatedPrompt = `Generate a ${formData.room_type} of ${formData.interior_style} theme and ${formData.text_prompts[0].text}`;
+    formData.text_prompts[0].text = concatenatedPrompt;
+  
+    const formDataForRequest = {
+      engine_id: this.selectedEngineId,
+      room_type: formData.room_type,
+      interior_style: formData.interior_style,
+      cfg_scale: formData.cfg_scale,
+      clip_guidance_preset: formData.clip_guidance_preset,
+      height: formData.height,
+      width: formData.width,
+      sampler: formData.sampler,
+      samples: formData.samples,
+      steps: formData.steps,
+      text_prompts: formData.text_prompts
+    };
+  
+    this.service.TextToImage(formDataForRequest).subscribe(
+      (res : Artifact) => {
+        debugger;
+    
+    
+        //this.generatedImage = "data:image/png;base64, " + res.artifacts[0].base64;
+        //this.hiddenDownloadBtn = this.generatedImage.length < 1;
+       this.images = res.artifacts;
+        this.spinner.hide();
+        this.isSubmitted = true;
+        formData.text_prompts[0].text = originalPrompt;
       },
-      error => {
+      (error) => {
         this.spinner.hide();
         this.isSubmitted = false;
         this.responseError = error.error.message;
       },
       () => {
         // 'onCompleted' callback.
-        // No errors, route to new page here
-      })
-     } 
-    }
-    else{
-      alert("Please select engine id");
-    }
+        // No errors, route to a new page here
+      }
+    );
   }
   
   

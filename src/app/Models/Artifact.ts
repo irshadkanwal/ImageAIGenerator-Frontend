@@ -1,5 +1,7 @@
 export interface Artifact{
-     base64:string,
-      seed:string
-     finishReason:string
+     artifacts: Array<{
+          base64: string
+          seed: number
+          finishReason: string
+        }>
 }

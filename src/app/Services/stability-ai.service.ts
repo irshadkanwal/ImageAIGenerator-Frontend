@@ -1,6 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { RootObject } from '../Models/RootObject';
+import { Artifact } from '../Models/Artifact';
 
 @Injectable({
   providedIn: 'root'
@@ -14,8 +15,8 @@ export class StabilityAiService {
     return res;
   }
 
-  TextToImage(textToImageModel:any, engineId:string){
-    let res = this.httpClient.post<RootObject>("https://api.stability.ai/v1/generation/"+engineId+"/text-to-image", textToImageModel);
+  TextToImage(textToImageModel:any){
+    let res = this.httpClient.post<Artifact>("http://localhost:3000/v1/stability/texttoimage", textToImageModel);
     debugger;
     return res;
   }

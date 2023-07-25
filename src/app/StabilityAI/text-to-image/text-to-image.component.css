@@ -89,3 +89,18 @@ mat-select {
   }
 
 }
+
+.image-wrapper {
+  position: relative;
+}
+
+.image-wrapper img {
+  /* Any additional image styling can go here */
+}
+
+.image-wrapper .btn {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
