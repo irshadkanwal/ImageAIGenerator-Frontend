@@ -16,7 +16,8 @@ export class StabilityAiService {
   }
 
   TextToImage(textToImageModel:any){
-    let res = this.httpClient.post<Artifact>("http://localhost:3000/v1/stability/texttoimage", textToImageModel);
+    //let res = this.httpClient.post<Artifact>("http://localhost:3000/v1/stability/texttoimage", textToImageModel);
+    let res = this.httpClient.post<Artifact>("https://phpstack-945996-3742193.cloudwaysapps.com/api/v1/stability/texttoimage", textToImageModel);
     debugger;
     return res;
   }

@@ -39,8 +39,9 @@ mat-select {
   }
   *{
     font-family: 'Lato', sans-serif;
-    color: #222222;
-    font-size: 18px;
+    color: #6b5a5b;
+    font-size: 15px;
+    font-weight: 600;
   }
 
   .uppercaseText {
@@ -84,7 +85,7 @@ mat-select {
   }
   .img-responsive{
     height: auto;
-    width: 213%;
+    width: 100%;
     margin: 0 auto;
   }
 

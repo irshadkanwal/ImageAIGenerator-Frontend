@@ -1,11 +1,11 @@
 <div class="row">
-  <div class="col-md-12 col-sm-12 uppercaseText">
+  <!-- <div class="col-md-12 col-sm-12 uppercaseText">
     <div class="card">
         <div class="card-body" style="text-align: center;">
           AI Interior Design: Create your own decor for free
         </div>      
     </div>    
-  </div>
+  </div> -->
   <div class="col-md-3 col-sm-12">
     <div class="card">
       <div class="card-header uppercaseText" style="margin-top: 0px !important;">Generate Your Own Decor</div>
@@ -45,6 +45,16 @@
                   *ngFor="let designTheme of designThemesList"
                   [value]="designTheme.name">
                   {{ designTheme.name }}
+                </option>
+            </select>
+
+            <label class="uppercaseText">HOME TYPE</label>
+            <select Id="ddlHomeType" class="form-select" title="Select Room Type" formControlName="home_type"
+              (change)="changeHomeType($event)">
+                <option
+                  *ngFor="let homeType of homeTypesList"
+                  [value]="homeType.name">
+                  {{ homeType.name }}
                 </option>
             </select>
 
@@ -170,11 +180,12 @@
       <div class="card-header uppercaseText" style="margin-top: 0px !important;">Recent Results</div>
       <div class="card-body">
         <div class="row"> 
-          <div class="col-md-6 mb-3" *ngFor="let image of images; let i = index">           
+          <div class="col-md-6 mb-3" *ngFor="let image of images; let i = index">
+            &nbsp; 
             <div class="image-wrapper">
-              <img [src]="'data:image/png;base64,' + image.base64" alt="Image {{ image.id }}" [ngClass]="{'ml-3': i > 0}" />             
+              <img class="img-responsive" [src]="'data:image/png;base64,' + image.base64" alt="Image {{ image.id }}" [ngClass]="{'ml-3': i > 0}" />            
               <a    [href]="getDownloadLink(image.base64)" download="image{{i}}.png">
-                <img height="20px" width="20px" src="/assets/download.png" />
+                <img style="vertical-align: bottom;"  height="20px" width="20px" src="/assets/download.png" />
                </a>
             </div>
           </div>
@@ -186,5 +197,5 @@
   </div>
 </div>
 <ngx-spinner bdColor="rgba(0, 0, 0, 0.8)" size="medium" color="#906868" type="square-jelly-box" [fullScreen]="true">
-  <p style="color: white"> Loading...!!! </p>
+  <p style="color: white"> Loading... </p>
 </ngx-spinner>

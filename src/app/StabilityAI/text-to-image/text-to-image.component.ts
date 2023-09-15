@@ -88,6 +88,17 @@ selected!:'1';
     { value: '16',  name: 'Eclectic'           },
     { value: '17',  name: 'Hollywood Glam'     }
   ];
+
+  homeTypesList: any[] = [
+    { value: '0',  name: 'General'              },
+    { value: '1',  name: 'Tiny House'           },
+    { value: '2',   name: 'Studio Apartment'    },
+    { value: '3',   name: '1 Bedroom Apartment' },
+    { value: '4',   name: 'Campervan'           },
+    { value: '5',   name: 'Small Cabin'         },
+    { value: '6',   name: 'Guest House'         },
+    { value: '7',   name: 'Container Home'      }
+  ];
 constructor(private service: StabilityAiService, 
   private loaderService: LoaderService, 
   private renderer: Renderer2,
@@ -105,7 +116,8 @@ constructor(private service: StabilityAiService,
       samples: [1, Validators.required],
       steps: [50, Validators.required],
       room_type:['Living Room/Lounge', Validators.required],
-      interior_style:['Modern', Validators.required]
+      interior_style:['Modern', Validators.required],
+      home_type:['General', Validators.required]
     });
 }
 ngAfterViewInit() {
@@ -129,6 +141,12 @@ ngAfterViewInit() {
     changeDesignTheme(e: any) {
       this.TextToImageSpecsForm.patchValue({
         "interior_style": e.target.value
+      });
+    }
+
+    changeHomeType(e: any) {
+      this.TextToImageSpecsForm.patchValue({
+        "home_type": e.target.value
       });
     }
 
@@ -197,13 +215,14 @@ ngAfterViewInit() {
     const formData = this.TextToImageSpecsForm.value;
     const originalPrompt = formData.text_prompts[0].text;
   
-    const concatenatedPrompt = `Generate a ${formData.room_type} of ${formData.interior_style} theme and ${formData.text_prompts[0].text}`;
+    const concatenatedPrompt = `Generate a ${formData.room_type} of ${formData.interior_style} theme for ${formData.home_type} and ${formData.text_prompts[0].text}`;
     formData.text_prompts[0].text = concatenatedPrompt;
   
     const formDataForRequest = {
       engine_id: this.selectedEngineId,
       room_type: formData.room_type,
       interior_style: formData.interior_style,
+      home_type: formData.home_type,
       cfg_scale: formData.cfg_scale,
       clip_guidance_preset: formData.clip_guidance_preset,
       height: formData.height,
